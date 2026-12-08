@@ -20,7 +20,6 @@ class Counter:
         pass
 
 
-
 # Exercise 4
 class Student:
     def __init__(self, pName, pScore):
