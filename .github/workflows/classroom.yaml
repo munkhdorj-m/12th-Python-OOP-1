@@ -1,0 +1,175 @@
+name: Autograding Tests
+
+on:
+  push:
+    paths:
+      - 'assignment.py'
+      - 'test_assignment.py'
+  workflow_dispatch:
+
+permissions:
+  checks: write
+  actions: read
+  contents: read
+
+jobs:
+  run-autograding-tests:
+    runs-on: ubuntu-latest
+    if: github.actor != 'github-classroom[bot]'
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install pytest
+        run: pip install -r requirements.txt
+
+      - name: Ex 1 - ReadPlayers
+        id: ex1_read_players
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: Ex 1 - ReadPlayers
+          command: pytest test_assignment.py::test1_read_players
+          timeout: 2
+          max-score: 1
+
+      - name: Ex 1 - Any number of players
+        id: ex1_any_number_of_players
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: Ex 1 - Any number of players
+          command: pytest test_assignment.py::test1_any_number_of_players
+          timeout: 2
+          max-score: 1
+
+      - name: Ex 1 - Empty file
+        id: ex1_empty_file
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: Ex 1 - Empty file
+          command: pytest test_assignment.py::test1_empty_file
+          timeout: 2
+          max-score: 1
+
+      - name: Ex 1 - File not found
+        id: ex1_file_not_found
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: Ex 1 - File not found
+          command: pytest test_assignment.py::test1_file_not_found
+          timeout: 2
+          max-score: 1
+
+      - name: Ex 2 - ReadQuestions
+        id: ex2_read_questions
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: Ex 2 - ReadQuestions
+          command: pytest test_assignment.py::test2_read_questions
+          timeout: 2
+          max-score: 1
+
+      - name: Ex 2 - Question objects
+        id: ex2_objects
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: Ex 2 - Question objects
+          command: pytest test_assignment.py::test2_objects
+          timeout: 2
+          max-score: 1
+
+      - name: Ex 2 - File not found
+        id: ex2_file_not_found
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: Ex 2 - File not found
+          command: pytest test_assignment.py::test2_file_not_found
+          timeout: 2
+          max-score: 1
+
+      - name: Ex 3 - WritePlayers
+        id: ex3_write_players
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: Ex 3 - WritePlayers
+          command: pytest test_assignment.py::test3_write_players
+          timeout: 2
+          max-score: 1
+
+      - name: Ex 3 - Replaces old file
+        id: ex3_replaces_old_file
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: Ex 3 - Replaces old file
+          command: pytest test_assignment.py::test3_replaces_old_file
+          timeout: 2
+          max-score: 1
+
+      - name: Ex 3 - Cannot save
+        id: ex3_cannot_save
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: Ex 3 - Cannot save
+          command: pytest test_assignment.py::test3_cannot_save
+          timeout: 2
+          max-score: 1
+
+      - name: Ex 4 - ReadEmployees
+        id: ex4_read_employees
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: Ex 4 - ReadEmployees
+          command: pytest test_assignment.py::test4_read_employees
+          timeout: 2
+          max-score: 1
+
+      - name: Ex 4 - Bonus records in a row
+        id: ex4_bonus_records_in_a_row
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: Ex 4 - Bonus records in a row
+          command: pytest test_assignment.py::test4_bonus_records_in_a_row
+          timeout: 2
+          max-score: 1
+
+      - name: Ex 4 - No bonus at all
+        id: ex4_no_bonus_at_all
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: Ex 4 - No bonus at all
+          command: pytest test_assignment.py::test4_no_bonus_at_all
+          timeout: 2
+          max-score: 1
+
+      - name: Ex 4 - File not found
+        id: ex4_file_not_found
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: Ex 4 - File not found
+          command: pytest test_assignment.py::test4_file_not_found
+          timeout: 2
+          max-score: 1
+
+      - name: Autograding Reporter
+        uses: classroom-resources/autograding-grading-reporter@v1
+        env:
+          EX1_READ_PLAYERS_RESULTS: "${{ steps.ex1_read_players.outputs.result }}"
+          EX1_ANY_NUMBER_OF_PLAYERS_RESULTS: "${{ steps.ex1_any_number_of_players.outputs.result }}"
+          EX1_EMPTY_FILE_RESULTS: "${{ steps.ex1_empty_file.outputs.result }}"
+          EX1_FILE_NOT_FOUND_RESULTS: "${{ steps.ex1_file_not_found.outputs.result }}"
+          EX2_READ_QUESTIONS_RESULTS: "${{ steps.ex2_read_questions.outputs.result }}"
+          EX2_OBJECTS_RESULTS: "${{ steps.ex2_objects.outputs.result }}"
+          EX2_FILE_NOT_FOUND_RESULTS: "${{ steps.ex2_file_not_found.outputs.result }}"
+          EX3_WRITE_PLAYERS_RESULTS: "${{ steps.ex3_write_players.outputs.result }}"
+          EX3_REPLACES_OLD_FILE_RESULTS: "${{ steps.ex3_replaces_old_file.outputs.result }}"
+          EX3_CANNOT_SAVE_RESULTS: "${{ steps.ex3_cannot_save.outputs.result }}"
+          EX4_READ_EMPLOYEES_RESULTS: "${{ steps.ex4_read_employees.outputs.result }}"
+          EX4_BONUS_RECORDS_IN_A_ROW_RESULTS: "${{ steps.ex4_bonus_records_in_a_row.outputs.result }}"
+          EX4_NO_BONUS_AT_ALL_RESULTS: "${{ steps.ex4_no_bonus_at_all.outputs.result }}"
+          EX4_FILE_NOT_FOUND_RESULTS: "${{ steps.ex4_file_not_found.outputs.result }}"
+        with:
+          runners: ex1_read_players,ex1_any_number_of_players,ex1_empty_file,ex1_file_not_found,ex2_read_questions,ex2_objects,ex2_file_not_found,ex3_write_players,ex3_replaces_old_file,ex3_cannot_save,ex4_read_employees,ex4_bonus_records_in_a_row,ex4_no_bonus_at_all,ex4_file_not_found
