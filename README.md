@@ -1,98 +1,43 @@
-# File Handling 3 – One Field Per Line
+# OOP 1 – Constructors and Methods
 
-Python File handling
-https://drive.google.com/file/d/1sIv9rb6PizW9sfts9eVu0BkLYWLjysiT/view
-
-Python Exception handling
-https://drive.google.com/file/d/1JaPWKbfL4jOw8IPTJo67dFypR-BhDm3t/view?usp=sharing
+Read the OOP lecture (sections 1–3: classes, objects, the constructor, methods) before you start.
+https://drive.google.com/file/d/1Dfu8jYSOsRFwReeNXO6nA0ffTYqtH2BT/view?usp=sharing
 
 **Rules for this assignment**
 
-- **Every** function must use exception handling (`try` / `except:`). A test
-  checks for it.
-- Functions **return** their answer. Only print the messages the exercise asks for.
-- Always **close** a file when you have finished with it.
-
-## Before you start: reading one field per line
-
-`players.txt` stores 2 lines for each player — name, then score:
-
-    Anu
-    85
-    Bat
-    62
-
-**`readline()` reads the next line**
-
-Each call to `File.readline()` reads **one** line and moves on to the next.
-The line ends with `"\n"`, so always use `.strip()`:
-
-    File = open("players.txt", "r")
-    Name = File.readline().strip()          # "Anu"
-    Score = int(File.readline().strip())    # 85
-    Name = File.readline().strip()          # "Bat"
-
-**The end of the file**
-
-At the end of the file, `readline()` returns an **empty string** `""`.
-So you can read records until the first field is `""`:
-
-    Name = File.readline().strip()          # read the first field
-    while Name != "":
-        Score = int(File.readline().strip())    # read the other fields
-        print(Name, Score)
-        Name = File.readline().strip()      # read the NEXT first field
-
-The last line inside the loop is very important. If you forget it, `Name` never
-changes and the loop never ends.
-
-**Storing the records**
-
-Store each record as a list inside a list (a 2D list):
-
-    Players.append([Name, Score])     →   [["Anu", 85], ["Bat", 62]]
-
-**Writing one field per line**
-
-Write each field followed by `"\n"`. Numbers must be changed to strings first:
-
-    File.write(Name + "\n")
-    File.write(str(Score) + "\n")
-
----
+- Each exercise is a **separate class**. Write it under its `# Exercise` comment.
+- Store every attribute with `self`, e.g. `self.Name = pName`
+- In this first set, attributes are **public** (`self.Name`). We will make them
+  private later, when we learn encapsulation.
+- Every method has `self` as its **first** parameter.
+- Methods **return** their answer — do not print.
 
 ## Exercise 1
 
 **Problem:**
 
-`ReadPlayers(FileName)`
+Write the **constructor** for the class `Pet`.
 
-The file stores players, 2 lines for each player: **name**, **score**.
-The number of players is not known.
+`__init__(self, pName, pAnimal, pAge)`
 
-- Return a 2D list `[[Name, Score], ...]` in the same order as the file
-- `Score` must be an **integer**
-- If the file does not exist, output `File not found` and return `[]`
+Store the three parameters in these attributes:
+
+| Attribute | Data type | Example |
+|---|---|---|
+| `Name` | STRING | `"Rex"` |
+| `Animal` | STRING | `"dog"` |
+| `Age` | INTEGER | `3` |
 
 **Example:**
 
-`players.txt` contains:
-
-    Anu
-    85
-    Bat
-    62
-    Tom
-    40
-
     Input:
-      print(ReadPlayers("players.txt"))
-      print(ReadPlayers("missing.txt"))
+      MyPet = Pet("Rex", "dog", 3)
+      print(MyPet.Name)
+      print(MyPet.Age)
 
     Output:
-      [['Anu', 85], ['Bat', 62], ['Tom', 40]]
-      File not found
-      []
+      Rex
+      3
 
 ---
 
@@ -100,42 +45,30 @@ The number of players is not known.
 
 **Problem:**
 
-`ReadQuestions(FileName)`
+Write the class `Rectangle`.
 
-A quiz file stores questions, 3 lines for each question: **question**,
-**answer**, **points**. The number of questions is not known.
+`__init__(self, pWidth, pHeight)`
 
-The class `Question` is already written for you at the top of `assignment.py`:
+- Store the parameters in the attributes `Width` and `Height`
 
-    Question(Text, Answer, Points)
-    GetText()     GetAnswer()     GetPoints()
+`Area()`
 
-- Create a `Question` object for each question in the file
-- `Points` must be an **integer**. `Answer` stays a **string**
-- Return a list of the `Question` objects, in the same order as the file
-- If the file does not exist, output `File not found` and return `[]`
+- Return the area: width × height
+
+`Perimeter()`
+
+- Return the perimeter: 2 × (width + height)
 
 **Example:**
 
-`questions.txt` contains:
-
-    2*2
-    4
-    10
-    Capital of Mongolia
-    Ulaanbaatar
-    20
-
     Input:
-      Questions = ReadQuestions("questions.txt")
-      print(len(Questions))
-      print(Questions[1].GetText())
-      print(Questions[1].GetPoints())
+      R = Rectangle(4, 3)
+      print(R.Area())
+      print(R.Perimeter())
 
     Output:
-      2
-      Capital of Mongolia
-      20
+      12
+      14
 
 ---
 
@@ -143,33 +76,43 @@ The class `Question` is already written for you at the top of `assignment.py`:
 
 **Problem:**
 
-`WritePlayers(FileName, Players)`
+Write the class `Counter`. Its methods **change** the attribute — they do not return anything.
 
-`Players` is a 2D list `[[Name, Score], ...]`.
+`__init__(self)`
 
-- Write the players to the file, 2 lines for each player: **name**, **score**
-  (the same format as Exercise 1)
-- Any old contents of the file are **replaced**
-- Return `True`
-- If the file cannot be written, output `Cannot save` and return `False`
+- No parameters (only `self`). Set the attribute `Count` to `0`
+
+`Increase()`
+
+- Add 1 to `Count`
+
+`Decrease()`
+
+- Take 1 away from `Count` — but `Count` must never go below `0`
+
+`Reset()`
+
+- Set `Count` back to `0`
 
 **Example:**
 
     Input:
-      print(WritePlayers("new.txt", [["Anu", 85], ["Bat", 62]]))
-      print(WritePlayers("no_folder/new.txt", [["Anu", 85]]))
+      Clicks = Counter()
+      Clicks.Increase()
+      Clicks.Increase()
+      Clicks.Increase()
+      Clicks.Decrease()
+      print(Clicks.Count)
+      Clicks.Reset()
+      Clicks.Decrease()
+      print(Clicks.Count)
 
     Output:
-      True
-      Cannot save
-      False
+      2
+      0
 
-`new.txt` now contains:
-
-    Anu
-    85
-    Bat
-    62
+*Hint:* inside a method, always use `self.Count`. Writing just `Count = Count + 1`
+makes a new local variable, and the object does not change.
 
 ---
 
@@ -177,53 +120,82 @@ The class `Question` is already written for you at the top of `assignment.py`:
 
 **Problem:**
 
-`ReadEmployees(FileName)`
+Write the class `Student`.
 
-The file stores employees. **Not every employee has the same number of lines.**
+`__init__(self, pName, pScore)`
 
-- Every employee has: **employee ID**, **hourly pay**, then **job title**
-- A manager also has a **bonus** line, between the hourly pay and the job title
+- Store the parameters in the attributes `Name` and `Score`
 
-For example, `employees.txt`:
+`HasPassed()`
 
-    E01          ← employee ID
-    12.5         ← hourly pay
-    Cleaner      ← job title       (no bonus)
-    E02          ← employee ID
-    20           ← hourly pay
-    150          ← bonus           (a manager)
-    Manager      ← job title
-    E03
-    15.75
-    Cook
+- Return `True` if `Score` is 50 or more, otherwise `False`
 
-Return a 2D list `[[ID, Pay, Title, Bonus], ...]`:
+`Grade()`
 
-- `Pay` and `Bonus` are **real numbers** — use `float()`
-- If an employee has no bonus, `Bonus` is `0`
-- If the file does not exist, output `File not found` and return `[]`
+- Return the grade for `Score`:
 
-**How do you know if the third line is a bonus or a job title?**
+| Score | Grade |
+|---|---|
+| 80 – 100 | `"A"` |
+| 60 – 79 | `"B"` |
+| 40 – 59 | `"C"` |
+| 0 – 39 | `"U"` |
 
-Try to change it to a number:
+`Report()`
 
-    Temp = File.readline().strip()
-    try:
-        Bonus = float(Temp)                 # it worked - Temp was a bonus,
-        Title = File.readline().strip()     # so the title is on the next line
-    except:
-        Bonus = 0                           # it failed - Temp was the title
-        Title = Temp
-
-Here `try` / `except:` is not used for an error — it is used to **decide**
-what the line is. 
+- Return a string in the format: `<Name> scored <Score> (<Grade>)`
+- A method can call another method of the same object: `self.Grade()`
 
 **Example:**
 
     Input:
-      print(ReadEmployees("employees.txt"))
+      S = Student("Anu", 85)
+      print(S.HasPassed())
+      print(S.Grade())
+      print(S.Report())
 
     Output:
-      [['E01', 12.5, 'Cleaner', 0], ['E02', 20.0, 'Manager', 150.0], ['E03', 15.75, 'Cook', 0]]
+      True
+      A
+      Anu scored 85 (A)
+
+---
+
+## Exercise 5
+
+**Problem:**
+
+Write the class `BankAccount`.
+
+`__init__(self, pOwner)`
+
+- Store the parameter in the attribute `Owner`
+- Set the attribute `Balance` to `0` — every new account starts empty
+
+`Deposit(pAmount)`
+
+- If `pAmount` is more than 0: add it to `Balance` and return `True`
+- Otherwise: change nothing and return `False`
+
+`Withdraw(pAmount)`
+
+- If `pAmount` is more than 0 **and** there is enough money in `Balance`:
+  take it away from `Balance` and return `True`
+- Otherwise: change nothing and return `False`
+
+**Example:**
+
+    Input:
+      Account = BankAccount("Anu")
+      print(Account.Deposit(100))
+      print(Account.Withdraw(30))
+      print(Account.Withdraw(500))
+      print(Account.Balance)
+
+    Output:
+      True
+      True
+      False
+      70
 
 ---
