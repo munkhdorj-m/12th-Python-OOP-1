@@ -3,29 +3,21 @@
 import pytest
 
 HINTS = [
-    ["Timeout",
-     "Your code got stuck in a loop that never ends.\n"
-     "Inside the while loop, did you read the NEXT first line at the end?\n"
-     "    Name = File.readline().strip()"],
+    ["object has no attribute",
+     "Your object is missing an attribute or a method.\n"
+     "  - In __init__, store each value using self, e.g.  self.Name = pName\n"
+     "  - Is the attribute or method name spelt exactly as in the README?"],
 
-    ["No such file",
-     "Your code crashed because the file does not exist.\n"
-     "Put open() inside  try:  and add an  except:  block."],
-
-    ["Is a directory",
-     "Your code crashed because the file could not be opened for writing.\n"
-     "Put open() inside  try:  and add an  except:  block."],
-
-    ["has no attribute 'Get",
-     "Each item in your list must be a Question object, not a list.\n"
-     "Create it like this:  Question(Text, Answer, Points)"],
+    ["positional argument",
+     "A method has the wrong number of parameters.\n"
+     "Every method needs  self  as its FIRST parameter:  def Area(self):"],
 
     ["can only concatenate str",
      "You tried to join a string and a number with +.\n"
-     "Change the number into a string first:  str(Score)"],
+     "Change the number into a string first:  str(self.Score)"],
 
     ["'NoneType' object",
-     "Something is None (nothing). A function probably forgot to 'return'\n"
+     "Something is None (nothing). A method probably forgot to 'return'\n"
      "its answer, or you left 'pass' in it."],
 ]
 
@@ -46,10 +38,10 @@ def pytest_runtest_makereport(item, call):
 def pytest_assertrepr_compare(op, left, right):
     if op == "==" and left is None:
         return [
-            "Your function returned None (nothing).",
+            "Your method returned None (nothing).",
             "",
             "This almost always means one of two things:",
-            "  1. You left 'pass' in the function instead of writing code.",
+            "  1. You left 'pass' in the method instead of writing code.",
             "  2. You wrote the code but forgot the 'return' statement.",
             "",
             "The test expected: " + repr(right),
